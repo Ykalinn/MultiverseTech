@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre Équipe </title>
+<meta name="description" content="Présentation de notre équipe informatique (4 personnes) : rôles, compétences, contacts." />
+<style>
+    :root{
+      --bg:#0f1115;
+      --card:#151823;
+      --text:#e8ebf0;
+      --muted:#a9b0bd;
+      --primary:#41d392;
+      --primary-10:#41d3921a;
+      --border:#232836;
+      --shadow: 0 10px 25px rgba(0,0,0,.25);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, #1a2032 0%, var(--bg) 60%);
+    }
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+ 
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter: saturate(140%) blur(6px);
+      background: linear-gradient(180deg, rgba(15,17,21,.85), rgba(15,17,21,.65));
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:14px 0;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+    .brand .logo{
+      width:34px;height:34px;border-radius:10px;
+      background:linear-gradient(135deg,var(--primary), #7af7c5);
+      box-shadow:0 6px 16px rgba(65,211,146,.35);
+    }
+    .nav a.button{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border:1px solid var(--border);border-radius:12px;
+      background: #131722;
+      text-decoration:none;
+    }
+    .toggle{
+      border:1px solid var(--border);border-radius:12px;background:#131722;color:var(--text);
+      padding:10px 12px;cursor:pointer
+    }
+ 
+    /* Hero */
+    .hero{
+      padding:56px 0 12px 0; text-align:center;
+    }
+    .hero h1{
+      font-size: clamp(28px, 4.5vw, 46px);
+      line-height:1.1;margin:0 0 12px 0;
+    }
+    .hero p{
+      margin:0 auto;color:var(--muted);max-width:680px;font-size:18px
+    }
+    .tags{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .tag{
+      font-size:13px;border:1px solid var(--border);padding:6px 10px;border-radius:999px;
+      background:#121622;color:var(--text)
+    }
+ 
+    /* Team grid */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;margin-top:28px
+    }
+    @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:560px) { .grid{grid-template-columns:1fr} }
+ 
+    .card{
+      background:linear-gradient(180deg,#161a25,#121522);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+      transition: transform .15s ease, border-color .2s ease;
+    }
+    .card:hover{ transform: translateY(-3px); border-color:#2b3246 }
+ 
+    .top{
+      display:flex;align-items:center;gap:14px;margin-bottom:12px
+    }
+    .avatar{
+      width:64px;height:64px;border-radius:50%;
+      display:grid;place-items:center;
+      background: radial-gradient(40px 40px at 30% 30%, #23304a 0%, #101420 70%);
+      border:1px solid var(--border);
+      font-weight:700;color:var(--primary)
+    }
+    .name{font-weight:700;font-size:18px;margin:0}
+    .role{margin:2px 0 0 0;color:var(--muted);font-size:14px}
+ 
+    .bio{color:#c9ceda;font-size:14px;margin:10px 0 14px 0;min-height:56px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      font-size:12px;border:1px solid var(--border);padding:6px 8px;border-radius:999px;background:#0f131d
+    }
+ 
+    .links{
+      margin-top:14px;display:flex;gap:10px;flex-wrap:wrap
+    }
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:10px;border:1px solid var(--border);
+      background:#121622;color:var(--text);text-decoration:none;font-size:14px
+    }
+    .btn:hover{ border-color:#36405b }
+ 
+    /* Footer & contact */
+    .section{margin-top:42px}
+    .contact{
+      display:grid;gap:16px;grid-template-columns: 1.2fr .8fr;
+      align-items:start
+    }
+    @media (max-width:900px){ .contact{grid-template-columns:1fr} }
+    .panel{
+      background:linear-gradient(180deg,#161a25,#121522);
+      border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)
+    }
+    .panel h3{margin:0 0 8px 0}
+    .muted{color:var(--muted)}
+    input, textarea{
+      width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);
+      background:#0f131b;color:var(--text);outline:none
+    }
+    textarea{min-height:110px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:560px){ .row{grid-template-columns:1fr} }
+    .submit{
+      margin-top:10px;display:inline-flex;gap:8px;align-items:center;
+      padding:12px 16px;border-radius:12px;border:1px solid #2c5242;
+      background:linear-gradient(135deg,var(--primary), #7af7c5);
+      color:#0b1512;font-weight:700;cursor:pointer
+    }
+    footer{margin:36px 0 18px 0;text-align:center;color:var(--muted);font-size:14px}
+    .separator{height:1px;background:linear-gradient(90deg,transparent,#283048,transparent);margin:28px 0}
+</style>
+</head>
+<body>
+    <!-- En-tête -->
+<header>
+<div class="container nav">
+<div class="brand">
+<div class="logo" aria-hidden="true"></div>
+<span>Équipe IT — <span style="color:var(--primary)">TechLab</span></span>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<a class="button" href="#contact" aria-label="Aller à la section contact">Nous contacter</a>
+<button class="toggle" id="themeToggle" aria-label="Basculer le contraste">Mode</button>
+</div>
+</div>
+</header>
+ 
+  <!-- Hero -->
+<section class="hero container" id="top">
+<h1>Notre Équipe Informatique</h1>
+<p>Nous concevons, développons et sécurisons des solutions numériques. Découvrez nos 4 spécialistes, leurs rôles et leurs compétences clés.</p>
+<div class="tags">
+<span class="tag">Développement</span>
+<span class="tag">Cloud & DevOps</span>
+<span class="tag">Cybersécurité</span>
+<span class="tag">Data & IA</span>
+</div>
+</section>
+ 
+  <div class="container">
+<!-- Grille Équipe (4 cartes) -->
+<section aria-label="Membres de l'équipe" class="section">
+<div class="grid">
+<!-- 1. Remplace les initiales, nom, rôle, bio et chips -->
+<article class="card" role="article">
+<div class="top">
+<div class="avatar" aria-hidden="true">AB</div>
+<div>
+<h3 class="name">Kyliane Nsombi</h3> <!-- NOM -->
+<p class="role">Marketing Digital/Dev</p> <!-- RÔLE -->
+</div>
+</div>
+<p class="bio">Pilote l’architecture front & back, garantit la qualité du code et l’industrialisation des livraisons.</p> <!-- BIO -->
+<div class="chips">
+<span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">CI/CD</span>
+</div>
+<div class="links">
+<a class="btn" href="#" aria-label="Profil GitHub d'Amine">GitHub</a>
+<a class="btn" href="#" aria-label="Profil LinkedIn d'Amine">LinkedIn</a>
+<a class="btn" href="mailto:amine@example.com">Email</a>
+</div>
+</article>
+ 
+        <!-- 2 -->
+<article class="card" role="article">
+<div class="top">
+<div class="avatar" aria-hidden="true">CP</div>
+<div>
+<h3 class="name">Yanis Moulai</h3>
+<p class="role">Chef de projet</p>
+</div>
+</div>
+<p class="bio">Automatise les déploiements, supervise l’infra, fiabilise la scalabilité et la sécurité opérationnelle.</p>
+<div class="chips">
+<span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">AWS</span><span class="chip">Terraform</span>
+</div>
+<div class="links">
+<a class="btn" href="#">Portfolio</a>
+<a class="btn" href="#">LinkedIn</a>
+<a class="btn" href="mailto:chloe@example.com">Email</a>
+</div>
+</article>
+ 
+        <!-- 3 -->
+<article class="card" role="article">
+<div class="top">
+<div class="avatar" aria-hidden="true">DM</div>
+<div>
+<h3 class="name">Badis Ledraa</h3>
+<p class="role">Support & Documentation</p>
+</div>
+</div>
+<p class="bio">Anticipe les menaces, met en place les politiques de sécurité et suit la conformité (SOC, IAM, pentest).</p>
+<div class="chips">
+<span class="chip">SIEM</span><span class="chip">IAM</span><span class="chip">OWASP</span><span class="chip">ISO 27001</span>
+</div>
+<div class="links">
+<a class="btn" href="#">Blog</a>
+<a class="btn" href="#">LinkedIn</a>
+<a class="btn" href="mailto:dylan@example.com">Email</a>
+</div>
+</article>
+ 
+        <!-- 4 -->
+<article class="card" role="article">
+<div class="top">
+<div class="avatar" aria-hidden="true">ES</div>
+<div>
+<h3 class="name">Abdou Keita</h3>
+<p class="role">Infra/Ops & Deploiement/"DevOps"</p>
+</div>
+</div>
+<p class="bio">Transforme les données en produits d’IA utiles : pipelines, features, modèles, et dashboards.</p>
+<div class="chips">
+<span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Scikit-learn</span><span class="chip">ML Ops</span>
+</div>
+<div class="links">
+<a class="btn" href="#">Kaggle</a>
+<a class="btn" href="#">LinkedIn</a>
+<a class="btn" href="mailto:emma@example.com">Email</a>
+</div>
+</article>
+</div>
+</section>
+ 
+    <div class="separator" role="presentation"></div>
+ 
+    <!-- Section Valeur & Services -->
+<section class="section" aria-label="Ce que nous faisons">
+<div class="panel">
+<h3>Ce que nous faisons</h3>
+<p class="muted">Applications web sur mesure, APIs performantes, déploiements automatisés, sécurité by design et exploitation de la donnée pour créer de la valeur.</p>
+<div class="chips" style="margin-top:10px">
+<span class="chip">Audit & Conseil</span>
+<span class="chip">MVP & Produits</span>
+<span class="chip">Intégration SSO</span>
+<span class="chip">Observabilité</span>
+<span class="chip">Gouvernance des données</span>
+</div>
+</div>
+</section>
+ 
+    <!-- Contact -->
+<section id="contact" class="section" aria-label="Nous contacter">
+<div class="contact">
+<form class="panel" onsubmit="sendMail(event)">
+<h3>Contact rapide</h3>
+<p class="muted">Une idée, un projet ? Écrivez-nous 👋</p>
+<div class="row">
+<label>
+<span class="muted">Votre nom</span>
+<input required type="text" name="name" placeholder="Ex. Marie Dupont" />
+</label>
+<label>
+<span class="muted">Votre email</span>
+<input required type="email" name="email" placeholder="vous@exemple.fr" />
+</label>
+</div>
+<label>
+<span class="muted">Message</span>
+<textarea required name="message" placeholder="Dites-nous en plus…"></textarea>
+</label>
+<button class="submit" type="submit">Envoyer par email</button>
+</form>
+ 
+        <div class="panel">
+<h3>Coordonnées</h3>
+<p class="muted">Réponse sous 24h ouvrées.</p>
+<ul>
+<li><strong>Email :</strong> <a href="mailto:contact@techlab.example">contact@techlab.example</a></li>
+<li><strong>Téléphone :</strong> <a href="tel:+33123456789">+33 1 23 45 67 89</a></li>
+<li><strong>Adresse :</strong> 10 rue des Startups, 75000 Paris</li>
+</ul>
+<div class="links" style="margin-top:8px">
+<a class="btn" href="#" aria-label="Page LinkedIn">LinkedIn</a>
+<a class="btn" href="#" aria-label="Compte X/Twitter">X</a>
+<a class="btn" href="#" aria-label="GitHub organisation">GitHub</a>
+</div>
+</div>
+</div>
+</section>
+ 
+    <footer>
+<p>© <span id="year"></span> TechLab — Équipe IT. Tous droits réservés.</p>
+</footer>
+</div>
+ 
+  <script>
+    // Remplit l'année automatiquement
+    document.getElementById('year').textContent = new Date().getFullYear();
+ 
+    // Bouton de contraste léger/élevé
+    const btn = document.getElementById('themeToggle');
+    let high = true;
+    btn.addEventListener('click',()=>{
+      high = !high;
+      document.documentElement.style.setProperty('--bg', high ? '#0f1115' : '#ffffff');
+      document.documentElement.style.setProperty('--card', high ? '#151823' : '#f5f7fb');
+      document.documentElement.style.setProperty('--text', high ? '#e8ebf0' : '#1c2333');
+      document.documentElement.style.setProperty('--muted', high ? '#a9b0bd' : '#5b6780');
+      document.documentElement.style.setProperty('--border', high ? '#232836' : '#d9e0ef');
+      document.body.style.background = high
+        ? 'radial-gradient(1200px 800px at 80% -10%, #1a2032 0%, #0f1115 60%)'
+        : '#ffffff';
+    });
+ 
+    // Envoi: ouvre un mail avec le contenu du formulaire
+    function sendMail(e){
+      e.preventDefault();
+      const form = e.target;
+      const name = encodeURIComponent(form.name.value.trim());
+      const email = encodeURIComponent(form.email.value.trim());
+      const message = encodeURIComponent(form.message.value.trim());
+      const subject = encodeURIComponent('Contact depuis le site — Équipe IT');
+      const body = encodeURIComponent(
+        `Nom: ${decodeURIComponent(name)}\nEmail: ${decodeURIComponent(email)}\n\nMessage:\n${decodeURIComponent(message)}`
+      );
+      window.location.href = `mailto:contact@techlab.example?subject=${subject}&body=${body}`;
+      form.reset();
+    }
+</script>
+</body>
+</html>
